@@ -2,7 +2,7 @@
 
 A complete 3D action RPG that runs in the browser. Pick a hero, fight down through five floors, beat the Hollow King, take the Ember back.
 
-**[Play it here](https://tranvietanh0.github.io/emberdeep/)** (desktop or phone, about 8 MB, no install)
+**[Play it here](https://emberdeep.tranvietanh0507.workers.dev/)** (desktop or phone, about 8 MB, no install)
 
 ![Title screen with the four heroes](docs/images/title.jpg)
 
