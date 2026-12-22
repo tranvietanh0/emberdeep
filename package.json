@@ -1,0 +1,30 @@
+{
+  "name": "emberdeep",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Emberdeep: a complete 3D action RPG for the web, built with Three.js and TypeScript.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "assets": "node scripts/build-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
