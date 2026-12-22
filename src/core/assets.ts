@@ -67,12 +67,23 @@ function readParts(scene: THREE.Object3D): { parts: Map<string, PropPart[]>; mat
   return { parts, material };
 }
 
+/** One dropped request should not stop the game from starting. The last failure is passed on. */
+async function retry<T>(run: () => Promise<T>, attempts = 4): Promise<T> {
+  for (let i = 1; ; i++) {
+    try { return await run(); } catch (e) {
+      if (i >= attempts) throw e;
+      console.info(`Retrying a failed download (${i})`, e);
+      await new Promise((r) => setTimeout(r, 500 * i));
+    }
+  }
+}
+
 export async function loadAssets(onProgress: (ratio: number) => void): Promise<Assets> {
   const loader = new GLTFLoader();
   let done = 0;
   const total = CHARACTERS.length + 3;
   const load = async (name: string) => {
-    const gltf = await loader.loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`);
+    const gltf = await retry(() => loader.loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`));
     onProgress(++done / total);
     return gltf;
   };
